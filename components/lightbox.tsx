@@ -22,8 +22,10 @@ function LightboxVisual({ image }: { image: ImageWithAvailability }) {
       src={src}
       alt={image.alt}
       fill
-      sizes="(min-width: 1200px) 80vw, 100vw"
+      sizes="(min-width: 1200px) 1080px, 100vw"
       className="lightbox-img"
+      priority
+      loading="eager"
       onError={() => setFailed(true)}
     />
   );

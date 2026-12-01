@@ -46,24 +46,36 @@ Sin la variable, el build usa la URL de Vercel disponible en el entorno o, en lo
 
 ## Capturas reales
 
-Colocá las imágenes en `public/portfolio/` con los nombres indicados en
-[`public/portfolio/README.md`](public/portfolio/README.md). Mientras una captura real no exista, se
-sirve una vista esquemática pre-renderizada desde `public/portfolio/fallbacks/`; nunca aparece una
-imagen rota. La galería abre un lightbox accesible con teclado y zoom horizontal en mobile.
+Los originales de las 11 capturas están en `public/portfolio/` y se conservan intactos. La landing
+usa versiones de presentación en `public/portfolio/clean/`: el script
+`scripts/prepare-captures.ps1` recorta el chrome del navegador y retira widgets de mensajería de las
+capturas para cumplir la política de publicación, sin modificar los originales. Si reemplazás una
+captura, ejecutá el script para regenerar su versión de presentación.
+
+Mientras una captura real no exista, se sirve una vista esquemática desde
+`public/portfolio/fallbacks/`; nunca aparece una imagen rota. La galería abre un lightbox accesible
+con teclado y un escenario desplazable en mobile.
+
+## Modo día/noche y acentos
+
+El header incluye un interruptor de modo y un selector de acento. La preferencia se guarda en
+`localStorage` y, en la primera visita, se respeta `prefers-color-scheme`. Los acentos disponibles
+son Esmeralda, Ámbar y Grafito; todos ajustan variables CSS en modo claro y oscuro. El tema se
+aplica antes del primer paint mediante un script inline para evitar destellos.
 
 ## Estructura
 
 ```text
 .
 ├─ app/
-│  ├─ globals.css          Sistema de diseño y componentes
+│  ├─ globals.css          Sistema de diseño, temas claro/oscuro y componentes
 │  ├─ icon.svg             Favicon
-│  ├─ layout.tsx           Metadatos, tipografías y layout raíz
+│  ├─ layout.tsx           Metadatos, tipografías, script de tema y layout raíz
 │  └─ page.tsx             Composición de secciones y entradas del lightbox
 ├─ components/
 │  ├─ capabilities.tsx     Capacidades técnicas (4 tarjetas)
 │  ├─ demo-gallery.tsx     Galería de la demo (server)
-│  ├─ featured-demo.tsx    Demo destacada
+│  ├─ featured-demo.tsx    Demo destacada y enlace al catálogo público
 │  ├─ hero.tsx             Hero, ficha y métricas
 │  ├─ lightbox.tsx         Visor de capturas accesible
 │  ├─ media-controller.tsx Isla cliente que conecta capturas y lightbox
@@ -76,17 +88,22 @@ imagen rota. La galería abre un lightbox accesible con teclado y zoom horizonta
 │  ├─ project-media.tsx    Capturas y disparadores de proyecto
 │  ├─ safe-image.tsx       next/image con fallback
 │  ├─ site-footer.tsx      Footer
-│  └─ site-header.tsx      Header fijo, menú móvil y progreso de lectura
+│  ├─ site-header.tsx      Header fijo, menú móvil y progreso de lectura
+│  └─ theme-controls.tsx   Interruptor de modo y selector de acento
 ├─ lib/
 │  ├─ media.ts             Resolución de capturas en build time
-│  └─ projects.ts          Contenido tipado del portafolio
+│  ├─ projects.ts          Contenido tipado del portafolio
+│  └─ theme.ts             Constantes, script de arranque y acentos
 ├─ public/
 │  ├─ og.png               Imagen para Open Graph
 │  └─ portfolio/
+│     ├─ clean/            Versiones de presentación de las capturas
 │     ├─ fallbacks/        Vistas esquemáticas pre-renderizadas
-│     └─ README.md         Nombres y especificaciones de capturas
+│     ├─ *.jpg             Originales de las 11 capturas
+│     └─ README.md         Nombres, especificaciones y proceso
 ├─ scripts/
-│  └─ audit-content.mjs    Auditoría de contenido
+│  ├─ audit-content.mjs    Auditoría de contenido
+│  └─ prepare-captures.ps1 Recorte/limpieza de capturas para presentación
 ├─ .design/
 │  ├─ direction.md         Dirección de diseño
 │  ├─ memory.md            Memoria de QA y ajustes

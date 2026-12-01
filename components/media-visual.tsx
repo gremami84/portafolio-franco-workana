@@ -22,7 +22,7 @@ export function MediaVisual({ image, priority = false, sizes }: MediaVisualProps
         fill
         sizes={sizes}
         priority={priority}
-        className="media-img"
+        className="media-img media-img--fallback"
       />
     );
   }

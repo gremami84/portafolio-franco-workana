@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
+import { ThemeControls } from "@/components/theme-controls";
 import type { FilterValue } from "@/lib/projects";
 
 type NavItem = {
@@ -161,6 +162,8 @@ export function SiteHeader() {
         </nav>
 
         <div className="header-actions">
+          <ThemeControls variant="header" />
+
           <a className="btn btn--primary btn--sm header-cta" href="#demo-destacada">
             Ver Demo Interactiva
             <ArrowRight size={14} aria-hidden="true" />
@@ -226,6 +229,8 @@ export function SiteHeader() {
           </nav>
 
           <div className="mobile-menu-foot">
+            <ThemeControls variant="menu" />
+
             <a
               className="btn btn--primary btn--block"
               href="#demo-destacada"

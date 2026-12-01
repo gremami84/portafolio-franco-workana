@@ -8,7 +8,7 @@ export function FeaturedDemo({ demo }: { demo: FeaturedWithAvailability }) {
     <MediaVisual
       key={image.src}
       image={image}
-      sizes={index === 0 ? "(min-width: 1024px) 34vw, 90vw" : "(min-width: 1024px) 17vw, 45vw"}
+      sizes={index === 0 ? "(min-width: 1024px) 40vw, 90vw" : "(min-width: 1024px) 20vw, 45vw"}
     />
   ));
 
@@ -72,6 +72,21 @@ export function FeaturedDemo({ demo }: { demo: FeaturedWithAvailability }) {
                   Ver otras plataformas
                   <ArrowDownRight size={12} aria-hidden="true" />
                 </a>
+              </div>
+
+              <div className="demo-catalog">
+                <span className="demo-catalog-eyebrow">{demo.catalog.eyebrow}</span>
+                <a
+                  className="demo-catalog-link"
+                  href={demo.catalog.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {demo.catalog.label}
+                  <span className="sr-only"> (se abre en una nueva pestaña)</span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+                <p className="demo-catalog-note">{demo.catalog.note}</p>
               </div>
             </div>
 

@@ -1,0 +1,224 @@
+{
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "initial": {
+    "mode": "dark",
+    "accent": "emerald",
+    "colorScheme": "dark",
+    "bodyBackground": "rgb(13, 16, 13)",
+    "bodyColor": "rgb(242, 238, 227)",
+    "accentVar": "#a6c8b3",
+    "paperVar": "#0d100d",
+    "themeColor": "#0D100D",
+    "storedMode": null,
+    "storedAccent": null
+  },
+  "theme": {
+    "light": {
+      "mode": "light",
+      "accent": "emerald",
+      "colorScheme": "light",
+      "bodyBackground": "rgb(244, 241, 234)",
+      "bodyColor": "rgb(20, 21, 15)",
+      "accentVar": "#174a3a",
+      "paperVar": "#f4f1ea",
+      "themeColor": "#F4F1EA",
+      "storedMode": "light",
+      "storedAccent": null
+    },
+    "amberLight": {
+      "mode": "light",
+      "accent": "amber",
+      "colorScheme": "light",
+      "bodyBackground": "rgb(244, 241, 234)",
+      "bodyColor": "rgb(20, 21, 15)",
+      "accentVar": "#94440f",
+      "paperVar": "#f4f1ea",
+      "themeColor": "#F4F1EA",
+      "storedMode": "light",
+      "storedAccent": "amber"
+    },
+    "amberDark": {
+      "mode": "dark",
+      "accent": "amber",
+      "colorScheme": "dark",
+      "bodyBackground": "rgb(13, 16, 13)",
+      "bodyColor": "rgb(242, 238, 227)",
+      "accentVar": "#e8b07c",
+      "paperVar": "#0d100d",
+      "themeColor": "#0D100D",
+      "storedMode": "dark",
+      "storedAccent": "amber"
+    },
+    "afterReload": {
+      "mode": "dark",
+      "accent": "amber",
+      "colorScheme": "dark",
+      "bodyBackground": "rgb(13, 16, 13)",
+      "bodyColor": "rgb(242, 238, 227)",
+      "accentVar": "#e8b07c",
+      "paperVar": "#0d100d",
+      "themeColor": "#0D100D",
+      "storedMode": "dark",
+      "storedAccent": "amber"
+    }
+  },
+  "images": {
+    "count": 9,
+    "fallbackCount": 0,
+    "samples": [
+      {
+        "src": "http://127.0.0.1:3100/_next/image?url=%2Fportfolio%2Fclean%2Fpaula-catalogo.jpg&w=3840&q=7",
+        "alt": "Vista de catálogo vivo con buscador por campaña y filtros de la demo Paula M Control.",
+        "natural": "576x311",
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:3100/_next/image?url=%2Fportfolio%2Fclean%2Fpaula-ventas.jpg&w=3840&q=75",
+        "alt": "Panel de ventas con métricas del día de la demo Paula M Control.",
+        "natural": "288x155",
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:3100/_next/image?url=%2Fportfolio%2Fclean%2Fpaula-caja.jpg&w=3840&q=75",
+        "alt": "Pantalla de arqueo y cierre de caja de la demo Paula M Control.",
+        "natural": "288x155",
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:3100/_next/image?url=%2Fportfolio%2Fclean%2Fgadu-dashboard.jpg&w=3840&q=7",
+        "alt": "Dashboard con métricas de Gestión GADU.",
+        "natural": "633x342",
+        "loaded": true
+      }
+    ],
+    "frames": [
+      {
+        "width": 537,
+        "height": 290
+      },
+      {
+        "width": 261,
+        "height": 141
+      },
+      {
+        "width": 261,
+        "height": 141
+      },
+      {
+        "width": 570,
+        "height": 308
+      }
+    ]
+  },
+  "header": [
+    {
+      "width": 360,
+      "scrollWidth": 360,
+      "cta": false,
+      "accentPicker": false,
+      "nav": false,
+      "menu": true,
+      "actionsRight": 340,
+      "actionsWidth": 114
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "cta": false,
+      "accentPicker": false,
+      "nav": false,
+      "menu": true,
+      "actionsRight": 370,
+      "actionsWidth": 114
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "cta": false,
+      "accentPicker": false,
+      "nav": false,
+      "menu": true,
+      "actionsRight": 737,
+      "actionsWidth": 114
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "cta": false,
+      "accentPicker": true,
+      "nav": true,
+      "menu": false,
+      "actionsRight": 983,
+      "actionsWidth": 164
+    },
+    {
+      "width": 1120,
+      "scrollWidth": 1120,
+      "cta": true,
+      "accentPicker": true,
+      "nav": true,
+      "menu": false,
+      "actionsRight": 1075,
+      "actionsWidth": 344
+    },
+    {
+      "width": 1200,
+      "scrollWidth": 1200,
+      "cta": true,
+      "accentPicker": true,
+      "nav": true,
+      "menu": false,
+      "actionsRight": 1152,
+      "actionsWidth": 344
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "cta": true,
+      "accentPicker": true,
+      "nav": true,
+      "menu": false,
+      "actionsRight": 1312,
+      "actionsWidth": 344
+    }
+  ],
+  "menu": {
+    "open": true,
+    "themeControls": true,
+    "accentOptions": 3,
+    "modeSwitch": true,
+    "afterAccent": {
+      "mode": "dark",
+      "accent": "graphite",
+      "colorScheme": "dark",
+      "bodyBackground": "rgb(13, 16, 13)",
+      "bodyColor": "rgb(242, 238, 227)",
+      "accentVar": "#c9ced6",
+      "paperVar": "#0d100d",
+      "themeColor": "#0D100D",
+      "storedMode": null,
+      "storedAccent": "graphite"
+    }
+  },
+  "catalog": {
+    "text": "Ver catálogo de Couture Boutique (se abre en una nueva pestaña)",
+    "href": "https://paula-m-control-app.vercel.app/catalogo/couture-boutique",
+    "target": "_blank",
+    "rel": "noopener noreferrer",
+    "note": "Productos reales. La disponibilidad puede variar según la red o la base de datos externa."
+  },
+  "lightbox": {
+    "aspect": "1366 / 738",
+    "open": true,
+    "media": {
+      "width": 1080,
+      "height": 583,
+      "imageSrc": "http://127.0.0.1:3100/_next/image?url=%2Fportfolio%2Fclean%2Fgadu-dashboard.jpg&w=3840&q=75",
+      "objectFit": "contain"
+    }
+  },
+  "layouts": [],
+  "ok": true
+}

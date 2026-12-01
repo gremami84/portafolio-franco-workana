@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { themeColor, themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
 const sans = Plus_Jakarta_Sans({
@@ -74,8 +75,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F4F1EA",
-  colorScheme: "light",
+  themeColor: themeColor.light,
+  colorScheme: "light dark",
   width: "device-width",
   initialScale: 1,
 };
@@ -86,7 +87,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es-AR" className={`${sans.variable} ${mono.variable}`}>
+    <html
+      lang="es-AR"
+      data-mode="light"
+      data-accent="emerald"
+      suppressHydrationWarning
+      className={`${sans.variable} ${mono.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>
         <a className="skip-link" href="#contenido">
           Saltar al contenido

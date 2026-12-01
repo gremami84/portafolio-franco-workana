@@ -1,8 +1,10 @@
 # Capturas del portafolio
 
-Colocá acá las capturas reales con estos nombres exactos. Mientras un archivo no exista, la
-interfaz sirve una vista esquemática pre-renderizada desde `fallbacks/` (misma proporción), con el
-nombre del proyecto y su URL. Nunca se muestra un ícono de imagen rota.
+Los originales de las 11 capturas se conservan en esta carpeta. La landing usa las versiones de
+presentación de `clean/`, generadas con `scripts/prepare-captures.ps1`: recortan el chrome del
+navegador y retiran widgets de mensajería para que ninguna captura exponga canales de contacto.
+Si una captura no está disponible, la interfaz sirve una vista esquemática de `fallbacks/` con el
+nombre del proyecto y su URL; nunca aparece un ícono de imagen rota.
 
 Las vistas de `fallbacks/` son material de diseño del sitio, no capturas de producto: funcionan
 como reemplazo elegante hasta que se carguen las imágenes reales.
@@ -23,9 +25,13 @@ como reemplazo elegante hasta que se carguen las imágenes reales.
 
 ## Especificaciones
 
-- Formato `.jpg` (o convertí a `.webp` y actualizá el campo `src` en `lib/projects.ts`).
-- Relación de aspecto 4:3; la primera captura de la demo se muestra en 16:9.
-- Tamaño recomendado: 1600 × 1200 px (demo principal 1920 × 1080 px), menos de 400 KB.
+- Formato `.jpg`; los originales actuales son 1366 × 768 px (16:9).
+- Las versiones de `clean/` miden 1366 × 738 px (o 1366 × 628 px en los estudios jurídicos, donde se
+  recorta el widget flotante inferior) y se muestran en un marco 1366:738.
+- Tamaño recomendado para futuras capturas: 1600 × 900 px, menos de 400 KB.
 - Capturas sin datos personales de terceros ni canales de contacto visibles.
-- Después de agregar archivos, reiniciá `npm run dev` o volvé a compilar: la disponibilidad se
-  resuelve en el servidor al generar la página.
+- Para reemplazar una captura: guardá el original con el nombre de la tabla y ejecutá
+  `powershell -ExecutionPolicy Bypass -File scripts/prepare-captures.ps1`. Después reiniciá
+  `npm run dev` o volvé a compilar; la disponibilidad se resuelve en el servidor.
+- Si preferís usar una captura sin recorte, actualizá su `src` en `lib/projects.ts` a la ruta del
+  original. La versión de presentación es solo la que se muestra por defecto.

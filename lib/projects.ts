@@ -48,6 +48,12 @@ export interface FeaturedDemo {
   description: string;
   tags: string[];
   url: string;
+  catalog: {
+    eyebrow: string;
+    label: string;
+    url: string;
+    note: string;
+  };
   images: ProjectImage[];
 }
 
@@ -78,21 +84,27 @@ export const featuredDemo: FeaturedDemo = {
     "Explorá un sistema comercial completo funcionando en modo lectura con datos simulados. Alterná entre la vista de cliente (catálogo inteligente con búsqueda por campaña y armado de pedido) y el panel de gestión (ventas del día, ticket promedio y arqueo de caja).",
   tags: ["Next.js", "Supabase", "PWA", "Catálogo Vivo", "Control de Caja"],
   url: "https://paula-m-control-app.vercel.app/demo",
+  catalog: {
+    eyebrow: "Catálogo público",
+    label: "Ver catálogo de Couture Boutique",
+    url: "https://paula-m-control-app.vercel.app/catalogo/couture-boutique",
+    note: "Productos reales. La disponibilidad puede variar según la red o la base de datos externa.",
+  },
   images: [
     {
-      src: "/portfolio/paula-catalogo.jpg",
+      src: "/portfolio/clean/paula-catalogo.jpg",
       alt: "Vista de catálogo vivo con buscador por campaña y filtros de la demo Paula M Control.",
       caption: "Catálogo vivo y filtros",
       variant: "catalog",
     },
     {
-      src: "/portfolio/paula-ventas.jpg",
+      src: "/portfolio/clean/paula-ventas.jpg",
       alt: "Panel de ventas con métricas del día de la demo Paula M Control.",
       caption: "Panel de ventas y métricas",
       variant: "metrics",
     },
     {
-      src: "/portfolio/paula-caja.jpg",
+      src: "/portfolio/clean/paula-caja.jpg",
       alt: "Pantalla de arqueo y cierre de caja de la demo Paula M Control.",
       caption: "Arqueo y cierre de caja",
       variant: "cash",
@@ -113,13 +125,13 @@ export const projects: Project[] = [
     tags: ["PWA", "Multi-Tenant", "SuperAdmin", "Asistente IA", "Supabase"],
     images: [
       {
-        src: "/portfolio/gadu-dashboard.jpg",
+        src: "/portfolio/clean/gadu-dashboard.jpg",
         alt: "Dashboard con métricas de Gestión GADU.",
         caption: "Dashboard operativo",
         variant: "operations",
       },
       {
-        src: "/portfolio/gadu-asistente.jpg",
+        src: "/portfolio/clean/gadu-asistente.jpg",
         alt: "Asistente virtual guiado en pantalla de Gestión GADU.",
         caption: "Asistente guiado",
         variant: "assistant",
@@ -140,13 +152,13 @@ export const projects: Project[] = [
     tags: ["Next.js", "TypeScript", "SHA-256", "Multi-Idioma", "Pagos"],
     images: [
       {
-        src: "/portfolio/sorteos-home.jpg",
+        src: "/portfolio/clean/sorteos-home.jpg",
         alt: "Portada de Gadu Sorteos con sorteos activos.",
         caption: "Portada multi-idioma",
         variant: "raffle",
       },
       {
-        src: "/portfolio/sorteos-demo.jpg",
+        src: "/portfolio/clean/sorteos-demo.jpg",
         alt: "Pantalla de sorteo verificable con hash SHA-256 de Gadu Sorteos.",
         caption: "Sorteo verificable",
         variant: "verification",
@@ -167,7 +179,7 @@ export const projects: Project[] = [
     tags: ["Roles Dinámicos", "Logística P2P", "Mobile-First", "Supabase"],
     images: [
       {
-        src: "/portfolio/gremami-roles.jpg",
+        src: "/portfolio/clean/gremami-roles.jpg",
         alt: "Interfaz de Gremami P2P con cambio de rol entre cliente y cadete.",
         caption: "Interfaz por rol",
         variant: "network",
@@ -188,7 +200,7 @@ export const projects: Project[] = [
     tags: ["PWA", "Agenda", "Turnos Online", "UI Dark"],
     images: [
       {
-        src: "/portfolio/elima-agenda.jpg",
+        src: "/portfolio/clean/elima-agenda.jpg",
         alt: "Agenda semanal de ELIMA HUB con turnos y listado de reservas.",
         caption: "Agenda semanal",
         variant: "calendar",
@@ -209,7 +221,7 @@ export const projects: Project[] = [
     tags: ["WordPress", "Diseño Web", "SEO Técnico", "SSL"],
     images: [
       {
-        src: "/portfolio/barone-web.jpg",
+        src: "/portfolio/clean/barone-web.jpg",
         alt: "Sitio corporativo del Estudio Jurídico Barone & Asociados.",
         caption: "Sitio corporativo",
         variant: "editorial",
@@ -230,7 +242,7 @@ export const projects: Project[] = [
     tags: ["WordPress", "Responsive", "Alta Conversión"],
     images: [
       {
-        src: "/portfolio/lagroto-web.jpg",
+        src: "/portfolio/clean/lagroto-web.jpg",
         alt: "Sitio institucional del Estudio Jurídico Dr. Leonardo A. Lagroto.",
         caption: "Sitio institucional",
         variant: "editorial-alt",
