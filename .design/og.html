@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #f4f1ea;
+        --surface: #fbf9f5;
+        --ink: #14150f;
+        --ink-soft: #3c3d34;
+        --muted: #6f6d61;
+        --line: #d9d4c7;
+        --line-strong: #b9b3a4;
+        --green: #174a3a;
+        --night: #0b1d17;
+        --sand: #e8dfcd;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 48px 60px 40px;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      }
+
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--line-strong);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .mark {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        background: var(--ink);
+        color: var(--paper);
+        border-radius: 3px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+      }
+
+      .name {
+        font-size: 19px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .badge {
+        margin-left: 6px;
+        padding: 5px 9px;
+        border: 1px solid var(--line);
+        border-radius: 2px;
+        color: var(--muted);
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.02em;
+      }
+
+      .meta {
+        color: var(--muted);
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 0.1em;
+      }
+
+      .main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 52px;
+        align-items: center;
+        padding: 30px 0 24px;
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 16ch;
+        font-size: 56px;
+        font-weight: 600;
+        line-height: 1.02;
+        letter-spacing: -0.045em;
+      }
+
+      h1 span {
+        color: var(--green);
+      }
+
+      .sub {
+        max-width: 54ch;
+        margin: 18px 0 0;
+        color: var(--ink-soft);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .panel {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 270px;
+        padding: 22px;
+        overflow: hidden;
+        background: var(--night);
+        border: 1px solid #3c5a4b;
+        border-radius: 3px;
+        color: var(--sand);
+      }
+
+      .panel-kicker {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 8px;
+        letter-spacing: 0.06em;
+        color: #cdc5b4;
+      }
+
+      .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #a8c9b6;
+      }
+
+      .panel-title {
+        font-size: 25px;
+        font-weight: 600;
+        line-height: 1.08;
+        letter-spacing: -0.035em;
+        color: var(--paper);
+      }
+
+      .panel-sub {
+        max-width: 24ch;
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: #bdb7a8;
+      }
+
+      .bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 5px;
+        height: 62px;
+        padding-top: 10px;
+        border-bottom: 1px solid rgba(232, 223, 205, 0.2);
+      }
+
+      .bars i {
+        flex: 1;
+        display: block;
+        background: rgba(232, 223, 205, 0.22);
+      }
+
+      .bars i:nth-child(4),
+      .bars i:nth-child(6) {
+        background: #9fc0ab;
+      }
+
+      .panel-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 8px;
+        color: #a9a294;
+      }
+
+      .corner {
+        position: absolute;
+        width: 11px;
+        height: 11px;
+        opacity: 0.5;
+      }
+
+      .corner::before,
+      .corner::after {
+        content: "";
+        position: absolute;
+        background: var(--sand);
+      }
+
+      .corner::before {
+        left: 0;
+        right: 0;
+        top: 50%;
+        height: 1px;
+      }
+
+      .corner::after {
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 1px;
+      }
+
+      .corner.tl {
+        top: 10px;
+        left: 10px;
+      }
+
+      .corner.br {
+        right: 10px;
+        bottom: 10px;
+      }
+
+      .metrics {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 32px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line-strong);
+      }
+
+      .metric {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .metric strong {
+        font-size: 28px;
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: -0.04em;
+      }
+
+      .metric span {
+        color: var(--muted);
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 0.01em;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="mark">FM</span>
+        <span class="name">Franco Maldonado</span>
+        <span class="badge">Full-Stack &amp; SaaS</span>
+      </div>
+      <span class="meta">PORTAFOLIO · 2026</span>
+    </header>
+
+    <main class="main">
+      <div>
+        <h1>
+          Aplicaciones Web,<br />
+          Plataformas SaaS y<br />
+          Sitios WordPress<br />
+          <span>listos para producir.</span>
+        </h1>
+        <p class="sub">
+          Sistemas multiusuario con paneles SuperAdmin, roles y permisos, métricas en tiempo real e
+          integraciones con IA y pasarelas de pago. Primer prototipo funcional en 72 horas.
+        </p>
+      </div>
+
+      <aside class="panel">
+        <span class="corner tl"></span>
+        <span class="corner br"></span>
+        <span class="panel-kicker"><span class="dot"></span> DEMO INTERACTIVA</span>
+        <span class="panel-title">Paula M Control</span>
+        <span class="panel-sub">SaaS de Ventas, Caja y Catálogo Vivo.</span>
+        <div class="bars">
+          <i style="height: 38%"></i>
+          <i style="height: 62%"></i>
+          <i style="height: 47%"></i>
+          <i style="height: 82%"></i>
+          <i style="height: 55%"></i>
+          <i style="height: 92%"></i>
+          <i style="height: 68%"></i>
+        </div>
+        <div class="panel-foot">
+          <span>06 sistemas en producción</span>
+          <span>Acceso sin registro</span>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="metrics">
+      <div class="metric"><strong>72 hs</strong><span>Primer prototipo funcional</span></div>
+      <div class="metric"><strong>Multi-Rol</strong><span>Arquitecturas SaaS &amp; SuperAdmin</span></div>
+      <div class="metric"><strong>100%</strong><span>Despliegue en producción</span></div>
+    </footer>
+  </body>
+</html>
