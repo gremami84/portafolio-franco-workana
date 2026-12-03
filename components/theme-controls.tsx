@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
+import { getDictionary, type Lang } from "@/lib/i18n";
 import {
   ACCENT_STORAGE_KEY,
   MODE_STORAGE_KEY,
@@ -68,7 +69,14 @@ function applyTheme(
   window.dispatchEvent(new Event("fm:theme-change"));
 }
 
-export function ThemeControls({ variant = "header" }: { variant?: "header" | "menu" }) {
+export function ThemeControls({
+  lang,
+  variant = "header",
+}: {
+  lang: Lang;
+  variant?: "header" | "menu";
+}) {
+  const t = getDictionary(lang);
   const [state, setState] = useState<ThemeState>(defaultState);
 
   useEffect(() => {
@@ -106,15 +114,17 @@ export function ThemeControls({ variant = "header" }: { variant?: "header" | "me
 
   return (
     <div className={`theme-controls theme-controls--${variant}`}>
-      {variant === "menu" ? <span className="theme-controls-title">Apariencia</span> : null}
+      {variant === "menu" ? (
+        <span className="theme-controls-title">{t.theme.appearance}</span>
+      ) : null}
 
       <button
         type="button"
         className="mode-switch"
         role="switch"
         aria-checked={state.mode === "dark"}
-        aria-label="Modo noche"
-        title="Cambiar entre modo día y modo noche"
+        aria-label={t.theme.modeLabel}
+        title={t.theme.modeTitle}
         onClick={toggleMode}
       >
         <span className="mode-track" aria-hidden="true">
@@ -124,22 +134,26 @@ export function ThemeControls({ variant = "header" }: { variant?: "header" | "me
         </span>
       </button>
 
-      <div className="accent-picker" role="group" aria-label="Tema de acento">
-        {accentOptions.map((option) => (
-          <button
-            key={option.id}
-            type="button"
-            className="accent-option"
-            data-accent-option={option.id}
-            aria-label={`Tema ${option.label}`}
-            aria-pressed={state.accent === option.id}
-            title={option.label}
-            onClick={() => chooseAccent(option.id)}
-          >
-            <span className="accent-dot" aria-hidden="true" />
-            <span className="accent-option-label">{option.label}</span>
-          </button>
-        ))}
+      <div className="accent-picker" role="group" aria-label={t.theme.accentGroup}>
+        {accentOptions.map((id) => {
+          const accent = t.theme.accents[id];
+
+          return (
+            <button
+              key={id}
+              type="button"
+              className="accent-option"
+              data-accent-option={id}
+              aria-label={accent.aria}
+              aria-pressed={state.accent === id}
+              title={accent.label}
+              onClick={() => chooseAccent(id)}
+            >
+              <span className="accent-dot" aria-hidden="true" />
+              <span className="accent-option-label">{accent.label}</span>
+            </button>
+          );
+        })}
       </div>
     </div>
   );

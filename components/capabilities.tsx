@@ -1,14 +1,12 @@
 import { Layers, ShoppingBag, Smartphone, Workflow } from "lucide-react";
-import { capabilities } from "@/lib/projects";
+import { Kicker } from "@/components/kicker";
+import { getDictionary, type Lang } from "@/lib/i18n";
 
-const icons = {
-  layers: Layers,
-  smartphone: Smartphone,
-  "shopping-bag": ShoppingBag,
-  workflow: Workflow,
-};
+const icons = [Layers, Smartphone, ShoppingBag, Workflow];
 
-export function Capabilities() {
+export function Capabilities({ lang }: { lang: Lang }) {
+  const t = getDictionary(lang);
+
   return (
     <section
       id="capacidades"
@@ -17,28 +15,17 @@ export function Capabilities() {
     >
       <div className="shell capability-grid">
         <div className="capability-intro">
-          <p className="kicker">
-            <span className="kicker-index">04</span>
-            <span className="kicker-sep" aria-hidden="true">
-              /
-            </span>
-            Capacidades
-          </p>
+          <Kicker text={t.capabilities.kicker} />
           <h2 id="capabilities-title" className="section-title">
-            Del modelo de datos al despliegue.
+            {t.capabilities.title}
           </h2>
-          <p className="section-note">
-            Cuatro frentes que se combinan según el alcance: producto, infraestructura y
-            mantenimiento bajo el mismo criterio de entrega.
-          </p>
-          <p className="capability-stack">
-            Next.js · TypeScript · Supabase · WordPress · WooCommerce
-          </p>
+          <p className="section-note">{t.capabilities.note}</p>
+          <p className="capability-stack">{t.capabilities.stack}</p>
         </div>
 
         <ul className="capability-list">
-          {capabilities.map((capability) => {
-            const Icon = icons[capability.icon];
+          {t.capabilities.items.map((capability, index) => {
+            const Icon = icons[index];
 
             return (
               <li className="capability-item" key={capability.title}>
@@ -46,7 +33,9 @@ export function Capabilities() {
                   <span className="capability-icon" aria-hidden="true">
                     <Icon size={18} strokeWidth={1.6} />
                   </span>
-                  <span className="capability-index">{capability.index}</span>
+                  <span className="capability-index">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
                 </div>
                 <h3 className="capability-title">{capability.title}</h3>
                 <p className="capability-desc">{capability.description}</p>

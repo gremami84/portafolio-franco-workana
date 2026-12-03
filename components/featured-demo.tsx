@@ -1,9 +1,18 @@
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { DemoGallery } from "@/components/demo-gallery";
+import { Kicker } from "@/components/kicker";
 import { MediaVisual } from "@/components/media-visual";
+import { getDictionary, type Lang } from "@/lib/i18n";
 import type { FeaturedWithAvailability } from "@/lib/projects";
 
-export function FeaturedDemo({ demo }: { demo: FeaturedWithAvailability }) {
+export function FeaturedDemo({
+  demo,
+  lang,
+}: {
+  demo: FeaturedWithAvailability;
+  lang: Lang;
+}) {
+  const t = getDictionary(lang);
   const visuals = demo.images.map((image, index) => (
     <MediaVisual
       key={image.src}
@@ -20,14 +29,8 @@ export function FeaturedDemo({ demo }: { demo: FeaturedWithAvailability }) {
     >
       <div className="shell">
         <div className="section-rail">
-          <p className="kicker">
-            <span className="kicker-index">02</span>
-            <span className="kicker-sep" aria-hidden="true">
-              /
-            </span>
-            Demo destacada
-          </p>
-          <span className="section-rail-note">Sistema real · Datos simulados · Modo lectura</span>
+          <Kicker text={t.demoSection.kicker} />
+          <span className="section-rail-note">{t.demoSection.note}</span>
         </div>
 
         <div className="demo-card">
@@ -40,7 +43,7 @@ export function FeaturedDemo({ demo }: { demo: FeaturedWithAvailability }) {
             <div className="demo-copy">
               <p className="demo-badge">
                 <span className="live-dot" aria-hidden="true" />
-                {demo.badge}
+                {t.demoSection.badge}
               </p>
 
               <h2 id="demo-title" className="demo-title">
@@ -49,7 +52,7 @@ export function FeaturedDemo({ demo }: { demo: FeaturedWithAvailability }) {
 
               <p className="demo-lede">{demo.description}</p>
 
-              <ul className="demo-tags" aria-label="Stack de la demo">
+              <ul className="demo-tags" aria-label={t.portfolio.technologiesAria}>
                 {demo.tags.map((tag) => (
                   <li className="tag" key={tag}>
                     {tag}
@@ -64,37 +67,38 @@ export function FeaturedDemo({ demo }: { demo: FeaturedWithAvailability }) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Abrir Demo Interactiva
-                  <span className="sr-only"> (se abre en una nueva pestaña)</span>
+                  {t.demoSection.demoCta}
+                  <span className="sr-only"> ({t.portfolio.newTab})</span>
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
                 <a className="demo-secondary" href="#portafolio">
-                  Ver otras plataformas
+                  {t.demoSection.otherPlatforms}
                   <ArrowDownRight size={12} aria-hidden="true" />
                 </a>
               </div>
 
               <div className="demo-catalog">
-                <span className="demo-catalog-eyebrow">{demo.catalog.eyebrow}</span>
+                <span className="demo-catalog-eyebrow">{t.demoSection.catalog.eyebrow}</span>
                 <a
                   className="demo-catalog-link"
-                  href={demo.catalog.url}
+                  href={demo.catalogUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {demo.catalog.label}
-                  <span className="sr-only"> (se abre en una nueva pestaña)</span>
+                  {t.demoSection.catalog.label}
+                  <span className="sr-only"> ({t.portfolio.newTab})</span>
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
-                <p className="demo-catalog-note">{demo.catalog.note}</p>
+                <p className="demo-catalog-note">{t.demoSection.catalog.note}</p>
               </div>
             </div>
 
             <DemoGallery
-              projectKey="demo-paula"
+              projectKey={demo.key}
               images={demo.images}
               visuals={visuals}
               title={demo.title}
+              lang={lang}
             />
           </div>
         </div>

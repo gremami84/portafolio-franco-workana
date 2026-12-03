@@ -2,19 +2,27 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
+import { dictionaries, type Lang } from "@/lib/i18n";
 import type { MediaEntry } from "@/lib/projects";
 
-const Lightbox = dynamic(
-  () => import("@/components/lightbox").then((module) => module.Lightbox),
-  {
+function LightboxLoading({ label }: { label: string }) {
+  return (
+    <div className="lightbox-loading" role="status">
+      <span>{label}</span>
+    </div>
+  );
+}
+
+const lightboxes = {
+  es: dynamic(() => import("@/components/lightbox").then((module) => module.Lightbox), {
     ssr: false,
-    loading: () => (
-      <div className="lightbox-loading" role="status">
-        <span>Abriendo captura…</span>
-      </div>
-    ),
-  },
-);
+    loading: () => <LightboxLoading label={dictionaries.es.lightbox.loading} />,
+  }),
+  en: dynamic(() => import("@/components/lightbox").then((module) => module.Lightbox), {
+    ssr: false,
+    loading: () => <LightboxLoading label={dictionaries.en.lightbox.loading} />,
+  }),
+} as const;
 
 interface Selection {
   key: string;
@@ -26,8 +34,15 @@ interface Selection {
  * server-rendered; their buttons are connected through event delegation here,
  * so tapping one opens the shared lightbox without hydrating each card.
  */
-export function MediaController({ entries }: { entries: Record<string, MediaEntry> }) {
+export function MediaController({
+  entries,
+  lang,
+}: {
+  entries: Record<string, MediaEntry>;
+  lang: Lang;
+}) {
   const [selection, setSelection] = useState<Selection | null>(null);
+  const Lightbox = lightboxes[lang];
 
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
@@ -56,6 +71,7 @@ export function MediaController({ entries }: { entries: Record<string, MediaEntr
       items={entry.items}
       initialIndex={selection.index}
       context={entry.context}
+      lang={lang}
       onClose={() => setSelection(null)}
     />
   );

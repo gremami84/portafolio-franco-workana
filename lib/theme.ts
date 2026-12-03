@@ -4,11 +4,7 @@ export type AccentTheme = "emerald" | "amber" | "graphite";
 export const MODE_STORAGE_KEY = "fm-mode";
 export const ACCENT_STORAGE_KEY = "fm-accent";
 
-export const accentOptions = [
-  { id: "emerald", label: "Esmeralda" },
-  { id: "amber", label: "Ámbar" },
-  { id: "graphite", label: "Grafito" },
-] as const satisfies readonly { id: AccentTheme; label: string }[];
+export const accentOptions = ["emerald", "amber", "graphite"] as const;
 
 export const themeColor = {
   light: "#F4F1EA",

@@ -3,12 +3,14 @@
 import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { getDictionary, type Lang } from "@/lib/i18n";
 import type { ImageWithAvailability } from "@/lib/projects";
 
 interface LightboxProps {
   items: ImageWithAvailability[];
   initialIndex: number;
   context: string;
+  lang: Lang;
   onClose: () => void;
 }
 
@@ -31,7 +33,8 @@ function LightboxVisual({ image }: { image: ImageWithAvailability }) {
   );
 }
 
-export function Lightbox({ items, initialIndex, context, onClose }: LightboxProps) {
+export function Lightbox({ items, initialIndex, context, lang, onClose }: LightboxProps) {
+  const t = getDictionary(lang);
   const [index, setIndex] = useState(initialIndex);
   const dialogRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -135,7 +138,7 @@ export function Lightbox({ items, initialIndex, context, onClose }: LightboxProp
     >
       <div className="lightbox-top">
         <div className="lightbox-heading">
-          <span className="lightbox-kicker">Captura ampliada</span>
+          <span className="lightbox-kicker">{t.lightbox.kicker}</span>
           <p id={titleId} className="lightbox-context">
             {context}
           </p>
@@ -144,7 +147,7 @@ export function Lightbox({ items, initialIndex, context, onClose }: LightboxProp
           ref={closeRef}
           type="button"
           className="lightbox-close"
-          aria-label="Cerrar captura ampliada"
+          aria-label={t.lightbox.close}
           onClick={onClose}
         >
           <X size={18} aria-hidden="true" />
@@ -168,7 +171,7 @@ export function Lightbox({ items, initialIndex, context, onClose }: LightboxProp
           <button
             type="button"
             className="lightbox-nav"
-            aria-label="Captura anterior"
+            aria-label={t.lightbox.previous}
             onClick={() => goTo(index - 1)}
           >
             <ChevronLeft size={18} aria-hidden="true" />
@@ -182,14 +185,14 @@ export function Lightbox({ items, initialIndex, context, onClose }: LightboxProp
           <span className="lightbox-counter" aria-live="polite">
             {String(index + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
           </span>
-          <span className="lightbox-hint">Deslizá para recorrer</span>
+          <span className="lightbox-hint">{t.lightbox.hint}</span>
         </div>
 
         {items.length > 1 ? (
           <button
             type="button"
             className="lightbox-nav"
-            aria-label="Captura siguiente"
+            aria-label={t.lightbox.next}
             onClick={() => goTo(index + 1)}
           >
             <ChevronRight size={18} aria-hidden="true" />

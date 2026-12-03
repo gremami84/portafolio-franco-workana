@@ -1,7 +1,9 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
-import { heroMetrics } from "@/lib/projects";
+import { getDictionary, type Lang } from "@/lib/i18n";
 
-export function Hero() {
+export function Hero({ lang }: { lang: Lang }) {
+  const t = getDictionary(lang);
+
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
       <div className="shell">
@@ -9,82 +11,69 @@ export function Hero() {
           <div className="hero-main">
             <p className="hero-eyebrow">
               <span className="eyebrow-dot" aria-hidden="true" />
-              <span className="eyebrow-segment">Arquitectura SaaS</span>
-              <span className="eyebrow-sep" aria-hidden="true">
-                ·
-              </span>
-              <span className="eyebrow-segment">PWAs</span>
-              <span className="eyebrow-sep" aria-hidden="true">
-                ·
-              </span>
-              <span className="eyebrow-segment">WordPress &amp; E-commerce</span>
+              {t.hero.eyebrow.map((segment, index) => (
+                <span className="hero-eyebrow-item" key={segment}>
+                  {index > 0 ? (
+                    <span className="eyebrow-sep" aria-hidden="true">
+                      ·
+                    </span>
+                  ) : null}
+                  <span className="eyebrow-segment">{segment}</span>
+                </span>
+              ))}
             </p>
 
             <h1 id="hero-title" className="hero-title">
-              Aplicaciones Web, Plataformas SaaS y Sitios WordPress{" "}
-              <span className="hero-finish">listos para producir.</span>
+              {t.hero.titleStart}{" "}
+              <span className="hero-finish">{t.hero.titleAccent}</span>
             </h1>
 
-            <p className="hero-lede">
-              Diseño y desarrollo sistemas multiusuario con paneles SuperAdmin, roles y permisos,
-              métricas en tiempo real e integraciones con IA y pasarelas de pago. Primer prototipo
-              funcional navegable en 72&nbsp;horas.
-            </p>
+            <p className="hero-lede">{t.hero.lede}</p>
 
             <div className="hero-actions">
               <a className="btn btn--primary" href="#demo-destacada">
-                Probar Demo Interactiva en Vivo
+                {t.hero.primaryCta}
                 <ArrowRight size={16} aria-hidden="true" />
               </a>
               <a className="btn btn--ghost" href="#portafolio">
-                Explorar Proyectos
+                {t.hero.secondaryCta}
                 <ArrowDown size={15} aria-hidden="true" />
               </a>
             </div>
           </div>
 
-          <aside className="hero-aside" aria-label="Ficha de trabajo">
+          <aside className="hero-aside" aria-label={t.hero.fiche.aria}>
             <div className="hero-rail" aria-hidden="true">
-              <span>01 / Perfil</span>
+              <span>{t.hero.rail.index}</span>
               <span className="hero-rail-line" />
-              <span>Portafolio 2026</span>
+              <span>{t.hero.rail.year}</span>
             </div>
 
             <div className="hero-fiche">
               <div className="fiche-head">
-                <span>Ficha de trabajo</span>
+                <span>{t.hero.fiche.title}</span>
                 <span className="fiche-status">
                   <span className="status-dot" aria-hidden="true" />
-                  En producción
+                  {t.hero.fiche.status}
                 </span>
               </div>
 
               <dl className="fiche-list">
-                <div className="fiche-row">
-                  <dt>Sistemas SaaS</dt>
-                  <dd>04</dd>
-                </div>
-                <div className="fiche-row">
-                  <dt>WordPress & Web</dt>
-                  <dd>02</dd>
-                </div>
-                <div className="fiche-row">
-                  <dt>Stack base</dt>
-                  <dd>Next.js</dd>
-                </div>
-                <div className="fiche-row">
-                  <dt>Datos & Auth</dt>
-                  <dd>Supabase</dd>
-                </div>
+                {t.hero.fiche.rows.map((row) => (
+                  <div className="fiche-row" key={row.label}>
+                    <dt>{row.label}</dt>
+                    <dd>{row.value}</dd>
+                  </div>
+                ))}
               </dl>
 
-              <p className="fiche-foot">Despliegue en Vercel · TypeScript · WordPress</p>
+              <p className="fiche-foot">{t.hero.fiche.foot}</p>
             </div>
           </aside>
         </div>
 
-        <dl className="metrics" aria-label="Métricas de trabajo">
-          {heroMetrics.map((metric) => (
+        <dl className="metrics" aria-label={t.hero.metricsAria}>
+          {t.hero.metrics.map((metric) => (
             <div className="metric" key={metric.label}>
               <dt className="metric-label">{metric.label}</dt>
               <dd className="metric-value">{metric.value}</dd>

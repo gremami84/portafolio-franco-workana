@@ -1,5 +1,6 @@
-import type { Metadata, Viewport } from "next";
+import type { Viewport } from "next";
 import { IBM_Plex_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { languageInitScript } from "@/lib/i18n";
 import { themeColor, themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -16,64 +17,6 @@ const mono = IBM_Plex_Mono({
   variable: "--font-plex",
 });
 
-const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL;
-const vercelUrl =
-  process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL ?? null;
-const siteUrl = configuredUrl ?? (vercelUrl ? `https://${vercelUrl}` : "http://localhost:3000");
-
-const title = "Franco Maldonado — Desarrollo Full-Stack, SaaS y WordPress";
-const description =
-  "Portafolio de Franco Maldonado: aplicaciones web, plataformas SaaS multiusuario y sitios WordPress listos para producir. Demo interactiva sin registro.";
-
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title,
-  description,
-  applicationName: "Franco Maldonado · Portafolio",
-  authors: [{ name: "Franco Maldonado" }],
-  creator: "Franco Maldonado",
-  keywords: [
-    "Franco Maldonado",
-    "desarrollador full-stack",
-    "plataformas SaaS",
-    "PWA",
-    "Next.js",
-    "Supabase",
-    "WordPress",
-    "WooCommerce",
-    "portafolio",
-  ],
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    type: "website",
-    locale: "es_AR",
-    siteName: "Franco Maldonado · Portafolio",
-    title,
-    description,
-    url: "/",
-    images: [
-      {
-        url: "/og.png",
-        width: 1200,
-        height: 630,
-        alt: "Franco Maldonado — Aplicaciones web, plataformas SaaS y sitios WordPress.",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: ["/og.png"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
-
 export const viewport: Viewport = {
   themeColor: themeColor.light,
   colorScheme: "light dark",
@@ -88,7 +31,8 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="es-AR"
+      lang="es"
+      data-lang="es"
       data-mode="light"
       data-accent="emerald"
       suppressHydrationWarning
@@ -96,13 +40,9 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: languageInitScript }} />
       </head>
-      <body>
-        <a className="skip-link" href="#contenido">
-          Saltar al contenido
-        </a>
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

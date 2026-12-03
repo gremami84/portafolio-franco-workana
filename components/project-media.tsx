@@ -1,13 +1,16 @@
 import { Maximize2 } from "lucide-react";
 import { MediaFrame } from "@/components/media-frame";
 import { MediaVisual } from "@/components/media-visual";
+import { getDictionary, type Lang } from "@/lib/i18n";
 import type { ProjectWithAvailability } from "@/lib/projects";
 
 interface ProjectMediaProps {
   project: ProjectWithAvailability;
+  lang: Lang;
 }
 
-export function ProjectMedia({ project }: ProjectMediaProps) {
+export function ProjectMedia({ project, lang }: ProjectMediaProps) {
+  const t = getDictionary(lang);
   const primaryImage = project.images[0];
 
   return (
@@ -17,11 +20,9 @@ export function ProjectMedia({ project }: ProjectMediaProps) {
         index={0}
         caption={primaryImage.caption}
         title={project.title}
+        lang={lang}
       >
-        <MediaVisual
-          image={primaryImage}
-          sizes="(min-width: 768px) 44vw, 100vw"
-        />
+        <MediaVisual image={primaryImage} sizes="(min-width: 768px) 44vw, 100vw" />
       </MediaFrame>
 
       <div className="media-captions">
@@ -33,7 +34,7 @@ export function ProjectMedia({ project }: ProjectMediaProps) {
             data-media-project={project.slug}
             data-media-index={imageIndex}
           >
-            <span className="sr-only">Ampliar </span>
+            <span className="sr-only">{t.media.expand} </span>
             <span className="media-caption-index">
               {String(imageIndex + 1).padStart(2, "0")}
             </span>

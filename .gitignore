@@ -22,6 +22,9 @@ next-env.d.ts
 
 # design QA
 .design/shots/
+.design/theme-shots/
+.design/i18n-shots/
+.design/*.mjs
 .design/lighthouse*.json
 .chrome-tmp/
 .chrome-tmp-*/

@@ -1,14 +1,19 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { ImageWithAvailability, ProjectImage } from "./projects";
+import type { ProjectImageAsset } from "./projects";
+
+export interface AssetAvailability {
+  available: boolean;
+  fallbackSrc: string;
+}
 
 /**
  * Resolves a public asset path at build time so the UI can render a designed
  * fallback instead of a broken <img>. Run without cache: assets can be added
  * between builds.
  */
-export function withAvailability(image: ProjectImage): ImageWithAvailability {
-  const relative = image.src.replace(/^\/+/, "");
+export function withAvailability(asset: ProjectImageAsset): AssetAvailability {
+  const relative = asset.src.replace(/^\/+/, "");
   const absolute = path.join(process.cwd(), "public", relative);
   const extension = path.extname(relative);
   const base = path.basename(relative, extension);
@@ -21,9 +26,5 @@ export function withAvailability(image: ProjectImage): ImageWithAvailability {
     available = false;
   }
 
-  return { ...image, available, fallbackSrc };
-}
-
-export function markImages(images: ProjectImage[]): ImageWithAvailability[] {
-  return images.map(withAvailability);
+  return { available, fallbackSrc };
 }

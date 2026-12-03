@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
+import { LanguageToggle } from "@/components/language-toggle";
 import { ThemeControls } from "@/components/theme-controls";
+import { getDictionary, type Lang } from "@/lib/i18n";
 import type { FilterValue } from "@/lib/projects";
 
 type NavItem = {
@@ -10,13 +12,6 @@ type NavItem = {
   href: string;
   filter?: Exclude<FilterValue, "all">;
 };
-
-const navItems: NavItem[] = [
-  { label: "Demo en Vivo", href: "#demo-destacada" },
-  { label: "Sistemas SaaS", href: "#portafolio", filter: "saas" },
-  { label: "WordPress", href: "#portafolio", filter: "web" },
-  { label: "Metodología", href: "#metodologia" },
-];
 
 function scrollToId(id: string) {
   const target = document.getElementById(id);
@@ -29,13 +24,21 @@ function scrollToId(id: string) {
   });
 }
 
-export function SiteHeader() {
+export function SiteHeader({ lang }: { lang: Lang }) {
+  const t = getDictionary(lang);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const progressRef = useRef<HTMLSpanElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+
+  const navItems: NavItem[] = [
+    { label: t.nav.links.demo, href: "#demo-destacada" },
+    { label: t.nav.links.saas, href: "#portafolio", filter: "saas" },
+    { label: t.nav.links.wordpress, href: "#portafolio", filter: "web" },
+    { label: t.nav.links.methodology, href: "#metodologia" },
+  ];
 
   useEffect(() => {
     let frame = 0;
@@ -143,12 +146,12 @@ export function SiteHeader() {
           <span className="brand-mark" aria-hidden="true">
             FM
           </span>
-          <span className="brand-name">Franco Maldonado</span>
-          <span className="brand-badge">Full-Stack & SaaS</span>
-          <span className="sr-only">— ir al inicio</span>
+          <span className="brand-name">{t.nav.brandName}</span>
+          <span className="brand-badge">{t.nav.brandBadge}</span>
+          <span className="sr-only">{t.nav.homeAria}</span>
         </a>
 
-        <nav className="desktop-nav" aria-label="Navegación principal">
+        <nav className="desktop-nav" aria-label={t.nav.mainLabel}>
           {navItems.map((item) => (
             <a
               key={item.label}
@@ -162,10 +165,11 @@ export function SiteHeader() {
         </nav>
 
         <div className="header-actions">
-          <ThemeControls variant="header" />
+          <ThemeControls variant="header" lang={lang} />
+          <LanguageToggle lang={lang} variant="header" />
 
           <a className="btn btn--primary btn--sm header-cta" href="#demo-destacada">
-            Ver Demo Interactiva
+            {t.nav.cta}
             <ArrowRight size={14} aria-hidden="true" />
           </a>
 
@@ -175,7 +179,7 @@ export function SiteHeader() {
             className="menu-toggle"
             aria-expanded={open}
             aria-controls="menu-movil"
-            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+            aria-label={open ? t.nav.menuClose : t.nav.menuOpen}
             onClick={() => setOpen((value) => !value)}
           >
             <Menu size={20} aria-hidden="true" />
@@ -196,14 +200,14 @@ export function SiteHeader() {
         >
           <div className="mobile-menu-top">
             <span className="brand">
-              <span className="brand-name">Franco Maldonado</span>
-              <span className="brand-badge">Full-Stack & SaaS</span>
+              <span className="brand-name">{t.nav.brandName}</span>
+              <span className="brand-badge">{t.nav.brandBadge}</span>
             </span>
             <button
               ref={closeRef}
               type="button"
               className="menu-close"
-              aria-label="Cerrar menú"
+              aria-label={t.nav.menuClose}
               onClick={() => setOpen(false)}
             >
               <X size={20} aria-hidden="true" />
@@ -211,10 +215,10 @@ export function SiteHeader() {
           </div>
 
           <h2 id="menu-title" className="sr-only">
-            Navegación del portafolio
+            {t.nav.menuTitle}
           </h2>
 
-          <nav className="mobile-nav" aria-label="Navegación móvil">
+          <nav className="mobile-nav" aria-label={t.nav.mobileLabel}>
             {navItems.map((item) => (
               <a
                 key={item.label}
@@ -229,17 +233,18 @@ export function SiteHeader() {
           </nav>
 
           <div className="mobile-menu-foot">
-            <ThemeControls variant="menu" />
+            <ThemeControls variant="menu" lang={lang} />
+            <LanguageToggle lang={lang} variant="menu" />
 
             <a
               className="btn btn--primary btn--block"
               href="#demo-destacada"
               onClick={() => setOpen(false)}
             >
-              Ver Demo Interactiva
+              {t.nav.cta}
               <ArrowRight size={16} aria-hidden="true" />
             </a>
-            <p className="mobile-menu-note">Portafolio de desarrollo web & SaaS · 2026</p>
+            <p className="mobile-menu-note">{t.nav.menuNote}</p>
           </div>
         </div>
       ) : null}

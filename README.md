@@ -27,22 +27,32 @@ Abrí `http://localhost:3000`.
 | `npm run start` | Servir el build |
 | `npm run audit:content` | Auditar textos y código contra la política anti-evasión |
 
+## Idiomas
+
+La landing se publica en dos rutas estáticas:
+
+- `/` — español (`lang="es"`).
+- `/en` — English (`lang="en"`).
+
+El diccionario tipado y completo está en `lib/i18n.ts`; `lib/content.ts` combina ese contenido con los
+registros estructurales de proyectos e imágenes. El selector `ES / EN` del header y del menú móvil
+guarda la preferencia en `localStorage` (`portfolio-lang`) y navega a la ruta correspondiente. En la
+primera visita, un script inline detecta el idioma del navegador solo si no hay preferencia guardada
+y actualiza `document.documentElement.lang` antes del primer paint. Los metadatos, Open Graph y el
+skip link se generan por idioma.
+
 ## Variables de entorno
 
 | Variable | Requerida | Uso |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Recomendada en producción | URL pública absoluta para canonical y Open Graph, por ejemplo `https://tu-proyecto.vercel.app` |
-
-Sin la variable, el build usa la URL de Vercel disponible en el entorno o, en local,
-`http://localhost:3000`, solo como base de metadatos.
+| `NEXT_PUBLIC_SITE_URL` | Opcional | Override de la URL canónica y Open Graph. Por defecto se usa `https://portafolio-franco-omega.vercel.app` |
 
 ## Deploy en Vercel
 
 1. Importá el repositorio en Vercel.
 2. Framework preset: **Next.js** (detectado automáticamente).
 3. Build command: `npm run build`. Output: `.next` (por defecto).
-4. Agregá `NEXT_PUBLIC_SITE_URL` con el dominio final del proyecto.
-5. Deploy.
+4. Deploy. Si usás otro dominio, definí `NEXT_PUBLIC_SITE_URL`.
 
 ## Capturas reales
 
@@ -68,15 +78,19 @@ aplica antes del primer paint mediante un script inline para evitar destellos.
 ```text
 .
 ├─ app/
-│  ├─ globals.css          Sistema de diseño, temas claro/oscuro y componentes
+│  ├─ en/page.tsx          Página en inglés (`/en`)
+│  ├─ globals.css          Sistema de diseño, temas claro/oscuro y controles
 │  ├─ icon.svg             Favicon
-│  ├─ layout.tsx           Metadatos, tipografías, script de tema y layout raíz
-│  └─ page.tsx             Composición de secciones y entradas del lightbox
+│  ├─ layout.tsx           Tipografías, scripts de tema/idioma y layout raíz
+│  └─ page.tsx             Página en español (`/`)
 ├─ components/
 │  ├─ capabilities.tsx     Capacidades técnicas (4 tarjetas)
 │  ├─ demo-gallery.tsx     Galería de la demo (server)
 │  ├─ featured-demo.tsx    Demo destacada y enlace al catálogo público
 │  ├─ hero.tsx             Hero, ficha y métricas
+│  ├─ kicker.tsx           Índice de sección reutilizable
+│  ├─ landing-page.tsx     Composición compartida ES/EN
+│  ├─ language-toggle.tsx  Selector ES / EN persistente
 │  ├─ lightbox.tsx         Visor de capturas accesible
 │  ├─ media-controller.tsx Isla cliente que conecta capturas y lightbox
 │  ├─ media-frame.tsx      Marco de captura con botón superpuesto
@@ -91,11 +105,15 @@ aplica antes del primer paint mediante un script inline para evitar destellos.
 │  ├─ site-header.tsx      Header fijo, menú móvil y progreso de lectura
 │  └─ theme-controls.tsx   Interruptor de modo y selector de acento
 ├─ lib/
+│  ├─ content.ts           Une contenido localizado, proyectos y disponibilidad
+│  ├─ i18n.ts              Diccionario tipado completo ES/EN y script de idioma
 │  ├─ media.ts             Resolución de capturas en build time
-│  ├─ projects.ts          Contenido tipado del portafolio
+│  ├─ metadata.ts          Metadatos, canonical y Open Graph por idioma
+│  ├─ projects.ts          Registros estructurales de proyectos e imágenes
 │  └─ theme.ts             Constantes, script de arranque y acentos
 ├─ public/
-│  ├─ og.png               Imagen para Open Graph
+│  ├─ og.png               Imagen Open Graph en español
+│  ├─ og-en.png            Imagen Open Graph en inglés
 │  └─ portfolio/
 │     ├─ clean/            Versiones de presentación de las capturas
 │     ├─ fallbacks/        Vistas esquemáticas pre-renderizadas
@@ -107,7 +125,8 @@ aplica antes del primer paint mediante un script inline para evitar destellos.
 ├─ .design/
 │  ├─ direction.md         Dirección de diseño
 │  ├─ memory.md            Memoria de QA y ajustes
-│  └─ og.html              Fuente de la imagen Open Graph
+│  ├─ og.html              Fuente de la imagen Open Graph ES
+│  └─ og-en.html           Fuente de la imagen Open Graph EN
 ├─ next.config.ts
 ├─ postcss.config.mjs
 ├─ tsconfig.json

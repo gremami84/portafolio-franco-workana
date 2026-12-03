@@ -1,7 +1,10 @@
 import { ArrowRight } from "lucide-react";
-import { methodology } from "@/lib/projects";
+import { Kicker } from "@/components/kicker";
+import { getDictionary, type Lang } from "@/lib/i18n";
 
-export function Methodology() {
+export function Methodology({ lang }: { lang: Lang }) {
+  const t = getDictionary(lang);
+
   return (
     <section
       id="metodologia"
@@ -11,29 +14,20 @@ export function Methodology() {
       <div className="shell">
         <div className="section-head">
           <div className="section-head-main">
-            <p className="kicker">
-              <span className="kicker-index">05</span>
-              <span className="kicker-sep" aria-hidden="true">
-                /
-              </span>
-              Metodología
-            </p>
+            <Kicker text={t.methodology.kicker} />
             <h2 id="methodology-title" className="section-title">
-              Un proceso corto
+              {t.methodology.titleLine1}
               <br />
-              y verificable.
+              {t.methodology.titleLine2}
             </h2>
           </div>
-          <p className="section-note">
-            Del alcance a la puesta en producción en tres instancias, con entregables concretos en
-            cada etapa.
-          </p>
+          <p className="section-note">{t.methodology.note}</p>
         </div>
 
         <ol className="step-list">
-          {methodology.map((step) => (
-            <li className="step" key={step.index}>
-              <span className="step-index">{step.index}</span>
+          {t.methodology.steps.map((step, index) => (
+            <li className="step" key={step.title}>
+              <span className="step-index">{String(index + 1).padStart(2, "0")}</span>
               <h3 className="step-title">
                 {step.title}{" "}
                 {step.timing ? <span className="step-timing">{step.timing}</span> : null}
@@ -44,9 +38,9 @@ export function Methodology() {
         </ol>
 
         <div className="method-cta">
-          <p className="method-statement">La mejor forma de evaluar un sistema es usarlo.</p>
+          <p className="method-statement">{t.methodology.statement}</p>
           <a className="text-link" href="#demo-destacada">
-            Probar la demo interactiva
+            {t.methodology.link}
             <ArrowRight size={15} aria-hidden="true" />
           </a>
         </div>

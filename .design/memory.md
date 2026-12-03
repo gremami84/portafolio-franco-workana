@@ -27,3 +27,8 @@
 ## Lesson
 Pre-render decorative UI into assets instead of hydrating it: visual intent survives, while the
 initial main-thread cost drops dramatically.
+
+## i18n
+- Content lives in the typed lib/i18n.ts dictionary; / renders ES and /en renders EN from the same components.
+- The ES/EN switch persists portfolio-lang, detects the browser language only on a first visit, and updates document.documentElement.lang before navigation.
+- Metadata, Open Graph, image alts/captions, lightbox, filters and theme controls are localized; no visible copy is hardcoded in components.

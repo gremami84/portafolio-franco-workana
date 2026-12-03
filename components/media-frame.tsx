@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
 import { Maximize2 } from "lucide-react";
+import { getDictionary, type Lang } from "@/lib/i18n";
 
 interface MediaFrameProps {
   projectKey: string;
   index: number;
   caption: string;
   title: string;
+  lang: Lang;
   children: ReactNode;
 }
 
@@ -18,8 +20,11 @@ export function MediaFrame({
   index,
   caption,
   title,
+  lang,
   children,
 }: MediaFrameProps) {
+  const t = getDictionary(lang);
+
   return (
     <div className="media-frame">
       {children}
@@ -28,11 +33,11 @@ export function MediaFrame({
         className="media-hit"
         data-media-project={projectKey}
         data-media-index={index}
-        aria-label={`Ampliar ${caption} de ${title}`}
+        aria-label={`${t.media.expand} ${caption} ${t.media.from} ${title}`}
       />
       <span className="media-zoom" aria-hidden="true">
         <Maximize2 size={12} />
-        Ampliar
+        {t.media.expand}
       </span>
     </div>
   );

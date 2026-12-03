@@ -1,14 +1,18 @@
 import type { CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { ProjectMedia } from "@/components/project-media";
+import { getDictionary, type Lang } from "@/lib/i18n";
 import type { ProjectWithAvailability } from "@/lib/projects";
 
 interface ProjectCardProps {
   project: ProjectWithAvailability;
   index: number;
+  lang: Lang;
 }
 
-export function ProjectCard({ project, index }: ProjectCardProps) {
+export function ProjectCard({ project, index, lang }: ProjectCardProps) {
+  const t = getDictionary(lang);
+
   return (
     <article
       className="project-card"
@@ -20,12 +24,12 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         <span className="project-category">{project.categoryLabel}</span>
       </div>
 
-      <ProjectMedia project={project} />
+      <ProjectMedia project={project} lang={lang} />
 
       <h3 className="project-title">{project.title}</h3>
       <p className="project-desc">{project.description}</p>
 
-      <ul className="project-tags" aria-label="Tecnologías utilizadas">
+      <ul className="project-tags" aria-label={t.portfolio.technologiesAria}>
         {project.tags.map((tag) => (
           <li key={tag}>{tag}</li>
         ))}
@@ -39,7 +43,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
       >
         {project.linkLabel}
         <span className="sr-only">
-          : {project.title} (se abre en una nueva pestaña)
+          : {project.title} ({t.portfolio.newTab})
         </span>
         <ArrowUpRight size={13} aria-hidden="true" />
       </a>
