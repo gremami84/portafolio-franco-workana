@@ -252,16 +252,16 @@ const es: Dictionary = {
     },
     images: [
       {
-        alt: "Vista de catálogo vivo con buscador por campaña y filtros de la demo Gadu Control.",
-        caption: "Catálogo vivo y filtros",
+        alt: "Vista del catálogo de productos de la demo Gadu Control con buscador y filtros.",
+        caption: "Catálogo y filtros",
       },
       {
-        alt: "Panel de ventas con métricas del día de la demo Gadu Control.",
-        caption: "Panel de ventas y métricas",
+        alt: "Listado de ventas a crédito de la demo Gadu Control con cuotas, saldos y estado de cobro.",
+        caption: "Ventas a crédito",
       },
       {
-        alt: "Pantalla de arqueo y cierre de caja de la demo Gadu Control.",
-        caption: "Arqueo y cierre de caja",
+        alt: "Pantalla de balance y ajustes de la demo Gadu Control con cobros, egresos y deudas.",
+        caption: "Balance y ajustes",
       },
     ],
   },
@@ -344,8 +344,8 @@ const es: Dictionary = {
       linkLabel: "Ver plataforma",
       images: [
         {
-          alt: "Agenda semanal de Gadu Turnos con turnos y listado de reservas.",
-          caption: "Agenda semanal",
+          alt: "Pantalla de finanzas de Gadu Turnos con resumen de caja, gastos y deudas.",
+          caption: "Finanzas: caja, gastos y deudas",
         },
       ],
     },
@@ -552,16 +552,16 @@ const en: Dictionary = {
     },
     images: [
       {
-        alt: "Live catalog view with campaign search and filters from the Gadu Control demo.",
-        caption: "Live catalog and filters",
+        alt: "Catalog view from the Gadu Control demo with a product grid, search and filters.",
+        caption: "Catalog and filters",
       },
       {
-        alt: "Sales panel with daily metrics from the Gadu Control demo.",
-        caption: "Sales and metrics panel",
+        alt: "Credit sales list from the Gadu Control demo with installments, balances and collection status.",
+        caption: "Credit sales",
       },
       {
-        alt: "Cash reconciliation and closing screen from the Gadu Control demo.",
-        caption: "Cash reconciliation and closing",
+        alt: "Balance and adjustments screen from the Gadu Control demo with collections, expenses and debts.",
+        caption: "Balance and adjustments",
       },
     ],
   },
@@ -644,8 +644,8 @@ const en: Dictionary = {
       linkLabel: "View platform",
       images: [
         {
-          alt: "Gadu Turnos weekly schedule with appointments and booking lists.",
-          caption: "Weekly schedule",
+          alt: "Gadu Turnos finance screen with a cash, expense and debt overview.",
+          caption: "Finance: cash, expenses and debts",
         },
       ],
     },

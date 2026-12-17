@@ -1,6 +1,8 @@
 # Genera versiones de presentación de las capturas reales sin modificar los originales.
+# - Acepta originales de 1366x768 o 1280x720 y normaliza a 1366x768 antes de recortar.
 # - Retira la barra de marcadores del navegador (puede exponer canales personales).
 # - Retira widgets/copys de mensajería que no deben mostrarse en el portafolio.
+# - Retira la firma social del pie de la nueva captura de ventas de Gadu Control.
 # - En las capturas de estudios jurídicos recorta además el widget flotante inferior.
 # Los archivos originales de public/portfolio/*.jpg se conservan intactos.
 
@@ -24,10 +26,25 @@ $encoderParams.Param[0] = [System.Drawing.Imaging.EncoderParameter]::new(
 Get-ChildItem -LiteralPath $sourceDir -Filter "*.jpg" -File | ForEach-Object {
   $source = $_.FullName
   $image = [System.Drawing.Bitmap]::FromFile($source)
+  $normalizedFrom720 = $false
 
-  if ($image.Width -ne 1366 -or $image.Height -ne 768) {
+  if (($image.Width -eq 1366 -and $image.Height -eq 768) -or ($image.Width -eq 1280 -and $image.Height -eq 720)) {
+    if ($image.Width -eq 1280) {
+      # Capturas nuevas 16:9 (1280x720): normalizar al lienzo historico 1366x768
+      # antes de aplicar el recorte inferior. Asi clean/ mantiene 1366x738.
+      $normalized = New-Object System.Drawing.Bitmap(1366, 768)
+      $normalizeGraphics = [System.Drawing.Graphics]::FromImage($normalized)
+      $normalizeGraphics.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+      $normalizeGraphics.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
+      $normalizeGraphics.DrawImage($image, 0, 0, 1366, 768)
+      $normalizeGraphics.Dispose()
+      $image.Dispose()
+      $image = $normalized
+      $normalizedFrom720 = $true
+    }
+  } else {
     $image.Dispose()
-    throw "Se esperaba 1366x768 en $($_.Name)."
+    throw "Se esperaba 1366x768 o 1280x720 en $($_.Name)."
   }
 
   $cropBottom = if ($_.Name -in @("barone-web.jpg", "lagroto-web.jpg")) { 140 } else { 30 }
@@ -41,6 +58,14 @@ Get-ChildItem -LiteralPath $sourceDir -Filter "*.jpg" -File | ForEach-Object {
   $graphics.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::ClearTypeGridFit
 
   switch ($_.Name) {
+    "paula-ventas.jpg" {
+      if ($normalizedFrom720) {
+        # Retira la firma/handle social del pie de la captura nueva.
+        $footerBrush = [System.Drawing.SolidBrush]::new([System.Drawing.Color]::FromArgb(244, 241, 232))
+        $graphics.FillRectangle($footerBrush, 700, 644, 150, 24)
+        $footerBrush.Dispose()
+      }
+    }
     "gadu-dashboard.jpg" {
       # Retira la firma de autor del pie de la aplicación.
       $footerBrush = [System.Drawing.SolidBrush]::new([System.Drawing.Color]::FromArgb(10, 16, 32))
