@@ -204,7 +204,7 @@
   },
   "catalog": {
     "text": "Ver catálogo de Couture Boutique (se abre en una nueva pestaña)",
-    "href": "https://paula-m-control-app.vercel.app/catalogo/couture-boutique",
+    "href": "https://gaducontrol.vercel.app/catalogo/couture-boutique",
     "target": "_blank",
     "rel": "noopener noreferrer",
     "note": "Productos reales. La disponibilidad puede variar según la red o la base de datos externa."

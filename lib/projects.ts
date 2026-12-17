@@ -63,8 +63,8 @@ export interface MediaEntry {
 
 export const demoRecord: DemoRecord = {
   key: "demo-paula",
-  url: "https://paula-m-control-app.vercel.app/demo",
-  catalogUrl: "https://paula-m-control-app.vercel.app/catalogo/couture-boutique",
+  url: "https://gaducontrol.vercel.app/demo",
+  catalogUrl: "https://gaducontrol.vercel.app/catalogo/couture-boutique",
   images: [
     { src: "/portfolio/clean/paula-catalogo.jpg" },
     { src: "/portfolio/clean/paula-ventas.jpg" },
@@ -104,7 +104,7 @@ export const projectRecords: ProjectRecord[] = [
     slug: "elima-hub",
     index: "04",
     category: "saas",
-    url: "https://eli-agenda-nails.vercel.app",
+    url: "https://gaduturnos.vercel.app/",
     images: [{ src: "/portfolio/clean/elima-agenda.jpg" }],
   },
   {

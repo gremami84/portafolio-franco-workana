@@ -240,7 +240,7 @@ try {
     report.pageErrors.length === 0 &&
     report.failedRequests.length === 0 &&
     report.header.every((entry) => entry.scrollWidth === entry.width) &&
-    report.catalog?.href === "https://paula-m-control-app.vercel.app/catalogo/couture-boutique" &&
+    report.catalog?.href === "https://gaducontrol.vercel.app/catalogo/couture-boutique" &&
     report.catalog?.target === "_blank" &&
     report.catalog?.rel === "noopener noreferrer" &&
     report.images.count >= 9 &&
