@@ -56,7 +56,7 @@ export function getLocalizedDemo(lang: Lang): FeaturedWithAvailability {
     ...demoRecord,
     badge: t.demoSection.badge,
     title: t.demoSection.title,
-    shortTitle: "Paula M Control",
+    shortTitle: "Gadu Control",
     description: t.demoSection.description,
     tags: t.demoSection.tags,
     images: buildImages(demoRecord.images, t.demoSection.images, demoRecord.key),

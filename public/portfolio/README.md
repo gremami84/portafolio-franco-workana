@@ -11,15 +11,15 @@ como reemplazo elegante hasta que se carguen las imágenes reales.
 
 | Archivo | Proyecto | Uso |
 | --- | --- | --- |
-| `paula-catalogo.jpg` | Paula M Control | Catálogo vivo y filtros (demo) |
-| `paula-ventas.jpg` | Paula M Control | Panel de ventas y métricas (demo) |
-| `paula-caja.jpg` | Paula M Control | Arqueo y cierre de caja (demo) |
+| `paula-catalogo.jpg` | Gadu Control | Catálogo vivo y filtros (demo) |
+| `paula-ventas.jpg` | Gadu Control | Panel de ventas y métricas (demo) |
+| `paula-caja.jpg` | Gadu Control | Arqueo y cierre de caja (demo) |
 | `gadu-dashboard.jpg` | Gestión GADU | Dashboard operativo |
 | `gadu-asistente.jpg` | Gestión GADU | Asistente guiado |
 | `sorteos-home.jpg` | Gadu Sorteos | Portada multi-idioma |
 | `sorteos-demo.jpg` | Gadu Sorteos | Sorteo verificable |
 | `gremami-roles.jpg` | Gremami P2P | Interfaz por rol |
-| `elima-agenda.jpg` | ELIMA HUB | Agenda semanal |
+| `elima-agenda.jpg` | Gadu Turnos | Agenda semanal |
 | `barone-web.jpg` | Barone & Asociados | Sitio corporativo |
 | `lagroto-web.jpg` | Dr. Leonardo A. Lagroto | Sitio institucional |
 

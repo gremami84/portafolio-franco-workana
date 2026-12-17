@@ -238,7 +238,7 @@ const es: Dictionary = {
     kicker: "02 / Demo destacada",
     note: "Sistema real · Datos simulados · Modo lectura",
     badge: "DEMO INTERACTIVA · ACCESO SIN REGISTRO",
-    title: "Paula M Control — SaaS de Ventas, Caja y Catálogo Vivo",
+    title: "Gadu Control — SaaS de Ventas, Caja y Catálogo Vivo",
     description:
       "Explorá un sistema comercial completo funcionando en modo lectura con datos simulados. Alterná entre la vista de cliente (catálogo inteligente con búsqueda por campaña y armado de pedido) y el panel de gestión (ventas del día, ticket promedio y arqueo de caja).",
     tags: ["Next.js", "Supabase", "PWA", "Catálogo Vivo", "Control de Caja"],
@@ -252,15 +252,15 @@ const es: Dictionary = {
     },
     images: [
       {
-        alt: "Vista de catálogo vivo con buscador por campaña y filtros de la demo Paula M Control.",
+        alt: "Vista de catálogo vivo con buscador por campaña y filtros de la demo Gadu Control.",
         caption: "Catálogo vivo y filtros",
       },
       {
-        alt: "Panel de ventas con métricas del día de la demo Paula M Control.",
+        alt: "Panel de ventas con métricas del día de la demo Gadu Control.",
         caption: "Panel de ventas y métricas",
       },
       {
-        alt: "Pantalla de arqueo y cierre de caja de la demo Paula M Control.",
+        alt: "Pantalla de arqueo y cierre de caja de la demo Gadu Control.",
         caption: "Arqueo y cierre de caja",
       },
     ],
@@ -336,15 +336,15 @@ const es: Dictionary = {
       ],
     },
     "elima-hub": {
-      title: "ELIMA HUB — PWA de Agenda y Gestión de Turnos",
-      shortTitle: "ELIMA HUB",
+      title: "Gadu Turnos — PWA de Agenda y Gestión de Turnos",
+      shortTitle: "Gadu Turnos",
       description:
         "Aplicación web progresiva para administración de citas y calendario profesional con vistas por día, semana y mes, listado de reservas y gestión de clientes.",
       tags: ["PWA", "Agenda", "Turnos Online", "UI Dark"],
       linkLabel: "Ver plataforma",
       images: [
         {
-          alt: "Agenda semanal de ELIMA HUB con turnos y listado de reservas.",
+          alt: "Agenda semanal de Gadu Turnos con turnos y listado de reservas.",
           caption: "Agenda semanal",
         },
       ],
@@ -538,7 +538,7 @@ const en: Dictionary = {
     kicker: "02 / Featured demo",
     note: "Live system · Simulated data · Read-only mode",
     badge: "INTERACTIVE DEMO · NO SIGN-UP REQUIRED",
-    title: "Paula M Control — Sales, Cash and Live Catalog SaaS",
+    title: "Gadu Control — Sales, Cash and Live Catalog SaaS",
     description:
       "Explore a complete commercial system running in read-only mode with simulated data. Switch between the customer view (an intelligent catalog with campaign search and order building) and the management panel (daily sales, average ticket, and cash reconciliation).",
     tags: ["Next.js", "Supabase", "PWA", "Live Catalog", "Cash Control"],
@@ -552,15 +552,15 @@ const en: Dictionary = {
     },
     images: [
       {
-        alt: "Live catalog view with campaign search and filters from the Paula M Control demo.",
+        alt: "Live catalog view with campaign search and filters from the Gadu Control demo.",
         caption: "Live catalog and filters",
       },
       {
-        alt: "Sales panel with daily metrics from the Paula M Control demo.",
+        alt: "Sales panel with daily metrics from the Gadu Control demo.",
         caption: "Sales and metrics panel",
       },
       {
-        alt: "Cash reconciliation and closing screen from the Paula M Control demo.",
+        alt: "Cash reconciliation and closing screen from the Gadu Control demo.",
         caption: "Cash reconciliation and closing",
       },
     ],
@@ -636,15 +636,15 @@ const en: Dictionary = {
       ],
     },
     "elima-hub": {
-      title: "ELIMA HUB — Scheduling and Appointment Management PWA",
-      shortTitle: "ELIMA HUB",
+      title: "Gadu Turnos — Scheduling and Appointment Management PWA",
+      shortTitle: "Gadu Turnos",
       description:
         "A progressive web app for managing professional appointments and calendars, with day, week, and month views, booking lists, and client management.",
       tags: ["PWA", "Scheduling", "Online Bookings", "Dark UI"],
       linkLabel: "View platform",
       images: [
         {
-          alt: "ELIMA HUB weekly schedule with appointments and booking lists.",
+          alt: "Gadu Turnos weekly schedule with appointments and booking lists.",
           caption: "Weekly schedule",
         },
       ],

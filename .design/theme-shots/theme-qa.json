@@ -70,19 +70,19 @@
     "samples": [
       {
         "src": "http://127.0.0.1:3100/_next/image?url=%2Fportfolio%2Fclean%2Fpaula-catalogo.jpg&w=3840&q=7",
-        "alt": "Vista de catálogo vivo con buscador por campaña y filtros de la demo Paula M Control.",
+        "alt": "Vista de catálogo vivo con buscador por campaña y filtros de la demo Gadu Control.",
         "natural": "576x311",
         "loaded": true
       },
       {
         "src": "http://127.0.0.1:3100/_next/image?url=%2Fportfolio%2Fclean%2Fpaula-ventas.jpg&w=3840&q=75",
-        "alt": "Panel de ventas con métricas del día de la demo Paula M Control.",
+        "alt": "Panel de ventas con métricas del día de la demo Gadu Control.",
         "natural": "288x155",
         "loaded": true
       },
       {
         "src": "http://127.0.0.1:3100/_next/image?url=%2Fportfolio%2Fclean%2Fpaula-caja.jpg&w=3840&q=75",
-        "alt": "Pantalla de arqueo y cierre de caja de la demo Paula M Control.",
+        "alt": "Pantalla de arqueo y cierre de caja de la demo Gadu Control.",
         "natural": "288x155",
         "loaded": true
       },
